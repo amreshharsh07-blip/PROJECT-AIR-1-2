@@ -1,0 +1,6 @@
+{
+  "name": "KON AIR — Dual-Aspirant JEE Coaching Institute",
+  "description": "Premium two-student JEE coaching institute platform featuring side-by-side comparison, 100-point daily task engine, villain accountability, attendance, syllabus & backlog trackers, AI-assisted Test Centre, Doubt Room, Shared Study Room, Calendar, and weekly institute reports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

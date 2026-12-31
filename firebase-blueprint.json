@@ -1,0 +1,538 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Private user account record containing email and institute membership pointer.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "displayName": { "type": "string", "maxLength": 80 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "instituteId": { "type": "string", "maxLength": 128 },
+        "slot": { "type": "integer" },
+        "theme": { "type": "string", "enum": ["light", "dark"] },
+        "fcmToken": { "type": "string", "maxLength": 500 },
+        "notifPrefs": { "type": "object" },
+        "status": { "type": "string", "enum": ["active", "banned", "removed"] },
+        "bannedReason": { "type": "string", "maxLength": 300 },
+        "bannedAt": { "type": "string", "maxLength": 40 },
+        "bannedBy": { "type": "string", "maxLength": 200 },
+        "removedAt": { "type": "string", "maxLength": 40 },
+        "removedBy": { "type": "string", "maxLength": 200 },
+        "lastInstituteId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "instituteId", "slot", "theme", "createdAt", "updatedAt"]
+    },
+    "Institute": {
+      "title": "Institute",
+      "description": "Two-student JEE coaching institute record.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "inviteCode": { "type": "string", "minLength": 6, "maxLength": 10, "pattern": "^[A-Z0-9]+$" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "memberIds": { "type": "array" },
+        "student1Uid": { "type": "string", "maxLength": 128 },
+        "student2Uid": { "type": "string", "maxLength": 128 },
+        "student1Name": { "type": "string", "maxLength": 80 },
+        "student2Name": { "type": "string", "maxLength": 80 },
+        "examCountdowns": { "type": "array" },
+        "aims": { "type": "array" },
+        "aimSlideSeconds": { "type": "integer" },
+        "syllabusCheckpoints": { "type": "array" },
+        "schoolSchedule": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "inviteCode", "createdBy", "memberIds", "student1Uid", "student2Uid", "student1Name", "student2Name", "examCountdowns", "createdAt", "updatedAt"]
+    },
+    "Invite": {
+      "title": "Invite",
+      "description": "Invitation code lookup mapping code to instituteId without listing institutes.",
+      "type": "object",
+      "properties": {
+        "inviteCode": { "type": "string", "minLength": 6, "maxLength": 10, "pattern": "^[A-Z0-9]+$" },
+        "instituteId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["open", "claimed"] },
+        "claimedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["inviteCode", "instituteId", "createdBy", "status", "claimedBy", "createdAt", "updatedAt"]
+    },
+    "MemberProfile": {
+      "title": "MemberProfile",
+      "description": "Institute-visible non-PII profile and stats for one of the two students.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "slot": { "type": "integer" },
+        "displayName": { "type": "string", "maxLength": 80 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "streakDays": { "type": "integer" },
+        "lifetimePoints": { "type": "number" },
+        "pendingPenaltyPoints": { "type": "number" },
+        "studyState": { "type": "string", "enum": ["idle", "studying", "break"] },
+        "studySubject": { "type": "string", "maxLength": 80 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "slot", "displayName", "streakDays", "lifetimePoints", "pendingPenaltyPoints", "studyState", "updatedAt"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "Personal or shared task with exact 100-point daily allocation support and edit approval workflow.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "description": { "type": "string", "maxLength": 600 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "scope": { "type": "string", "enum": ["personal", "shared"] },
+        "frequency": { "type": "string", "enum": ["daily", "weekly", "monthly"] },
+        "dateKey": { "type": "string", "maxLength": 12, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "subject": { "type": "string", "enum": ["Physics", "Chemistry", "Mathematics", "General"] },
+        "priority": { "type": "string", "enum": ["High", "Medium", "Low"] },
+        "difficulty": { "type": "string", "enum": ["Easy", "Medium", "Hard"] },
+        "points": { "type": "number" },
+        "recurring": { "type": "boolean" },
+        "weekdays": { "type": "array" },
+        "isRecovery": { "type": "boolean" },
+        "sourceTaskId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["active", "pending_invite", "rejected", "archived"] },
+        "acceptedBy": { "type": "array" },
+        "completedBy": { "type": "object" },
+        "completedAt": { "type": "object" },
+        "lockedPoints": { "type": "object" },
+        "penaltyAppliedFor": { "type": "object" },
+        "pendingEdit": { "type": "object" },
+        "editHistory": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "ownerUid", "createdBy", "scope", "frequency", "dateKey", "priority", "difficulty", "points", "recurring", "weekdays", "isRecovery", "status", "acceptedBy", "completedBy", "editHistory", "createdAt", "updatedAt"]
+    },
+    "Villain": {
+      "title": "Villain",
+      "description": "Shared institute villain with independent student power and permanent archive state.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 400 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "durationDays": { "type": "integer" },
+        "startDate": { "type": "string", "maxLength": 30 },
+        "endDate": { "type": "string", "maxLength": 30 },
+        "status": { "type": "string", "enum": ["active", "archived"] },
+        "powerByStudent": { "type": "object" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "expiredAt": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "description", "imageUrl", "durationDays", "startDate", "endDate", "status", "powerByStudent", "createdBy", "createdAt", "updatedAt"]
+    },
+    "PenaltyLog": {
+      "title": "PenaltyLog",
+      "description": "Immutable idempotent penalty record preventing duplicate absence or missed-task penalties.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "dateKey": { "type": "string", "maxLength": 12 },
+        "reason": { "type": "string", "enum": ["absence", "missed_task"] },
+        "points": { "type": "number" },
+        "villainId": { "type": "string", "maxLength": 128 },
+        "queued": { "type": "boolean" },
+        "sourceId": { "type": "string", "maxLength": 128 },
+        "note": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "dateKey", "reason", "points", "villainId", "queued", "sourceId", "createdAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Daily attendance record with midnight auto-absent penalty and approval-gated corrections.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "dateKey": { "type": "string", "maxLength": 12, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "status": { "type": "string", "enum": ["present", "absent"] },
+        "autoMarked": { "type": "boolean" },
+        "penaltyApplied": { "type": "boolean" },
+        "correctionRequest": { "type": "object" },
+        "history": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "dateKey", "status", "autoMarked", "penaltyApplied", "history", "createdAt", "updatedAt"]
+    },
+    "SyllabusChapter": {
+      "title": "SyllabusChapter",
+      "description": "Per-student chapter tracking with 6 independent checkboxes.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "subject": { "type": "string", "enum": ["Physics", "Chemistry", "Mathematics"] },
+        "chapterId": { "type": "string", "maxLength": 80 },
+        "chapterName": { "type": "string", "maxLength": 120 },
+        "unit": { "type": "string", "maxLength": 80 },
+        "order": { "type": "integer" },
+        "theory": { "type": "boolean" },
+        "notes": { "type": "boolean" },
+        "dpp": { "type": "boolean" },
+        "modules": { "type": "boolean" },
+        "revision": { "type": "boolean" },
+        "ncert": { "type": "boolean" },
+        "pyq": { "type": "boolean" },
+        "extraChecks": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "subject", "chapterId", "chapterName", "unit", "order", "theory", "notes", "dpp", "modules", "revision", "ncert", "updatedAt"]
+    },
+    "Backlog": {
+      "title": "Backlog",
+      "description": "Pending lecture, DPP, or module backlog entry with history.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "subject": { "type": "string", "enum": ["Physics", "Chemistry", "Mathematics"] },
+        "chapter": { "type": "string", "maxLength": 120 },
+        "type": { "type": "string", "enum": ["lecture", "dpp", "module"] },
+        "title": { "type": "string", "maxLength": 160 },
+        "count": { "type": "integer" },
+        "notes": { "type": "string", "maxLength": 400 },
+        "status": { "type": "string", "enum": ["pending", "cleared"] },
+        "history": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "subject", "chapter", "type", "title", "status", "history", "createdAt", "updatedAt"]
+    },
+    "TestPaper": {
+      "title": "TestPaper",
+      "description": "JEE Test Centre paper with reviewed questions, marking scheme, and schedule.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "description": { "type": "string", "maxLength": 400 },
+        "subject": { "type": "string", "enum": ["Full Syllabus", "Physics", "Chemistry", "Mathematics", "Combined"] },
+        "durationMinutes": { "type": "integer" },
+        "marksCorrect": { "type": "number" },
+        "marksWrong": { "type": "number" },
+        "availabilityType": { "type": "string", "enum": ["immediate", "scheduled"] },
+        "scheduledFor": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["draft", "published"] },
+        "pdfName": { "type": "string", "maxLength": 180 },
+        "pdfUrl": { "type": "string", "maxLength": 500 },
+        "originalFileMime": { "type": "string", "maxLength": 100 },
+        "pageImages": { "type": "array" },
+        "questions": { "type": "array" },
+        "submittedByUids": { "type": "array" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "subject", "durationMinutes", "marksCorrect", "marksWrong", "availabilityType", "status", "questions", "submittedByUids", "createdBy", "createdAt", "updatedAt"]
+    },
+    "TestAttempt": {
+      "title": "TestAttempt",
+      "description": "Individual student attempt isolated until both students submit.",
+      "type": "object",
+      "properties": {
+        "testId": { "type": "string", "maxLength": 128 },
+        "uid": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["in_progress", "submitted"] },
+        "answers": { "type": "object" },
+        "markedForReview": { "type": "array" },
+        "timePerQuestion": { "type": "object" },
+        "score": { "type": "number" },
+        "maxScore": { "type": "number" },
+        "correctCount": { "type": "integer" },
+        "wrongCount": { "type": "integer" },
+        "unansweredCount": { "type": "integer" },
+        "accuracy": { "type": "number" },
+        "aiAnalysis": { "type": "string", "maxLength": 4000 },
+        "startedAt": { "type": "string", "format": "date-time" },
+        "submittedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["testId", "uid", "status", "answers", "markedForReview", "timePerQuestion", "score", "maxScore", "correctCount", "wrongCount", "unansweredCount", "accuracy", "startedAt", "updatedAt"]
+    },
+    "Doubt": {
+      "title": "Doubt",
+      "description": "Doubt Room thread with subject/chapter tagging and optional media/file attachments up to 200 MB.",
+      "type": "object",
+      "properties": {
+        "authorUid": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 80 },
+        "subject": { "type": "string", "enum": ["Physics", "Chemistry", "Mathematics", "General"] },
+        "chapter": { "type": "string", "maxLength": 120 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "body": { "type": "string", "maxLength": 2000 },
+        "attachmentUrl": { "type": "string", "maxLength": 600 },
+        "attachmentName": { "type": "string", "maxLength": 180 },
+        "attachmentType": { "type": "string", "maxLength": 160 },
+        "attachmentSize": { "type": "number" },
+        "attachments": { "type": "array" },
+        "status": { "type": "string", "enum": ["open", "solved"] },
+        "replyCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorUid", "authorName", "subject", "chapter", "title", "body", "status", "replyCount", "createdAt", "updatedAt"]
+    },
+    "DoubtReply": {
+      "title": "DoubtReply",
+      "description": "Reply message inside a Doubt Room thread supporting photos, videos, audio, PDFs, and files up to 200 MB.",
+      "type": "object",
+      "properties": {
+        "doubtId": { "type": "string", "maxLength": 128 },
+        "authorUid": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 80 },
+        "body": { "type": "string", "maxLength": 1500 },
+        "attachmentUrl": { "type": "string", "maxLength": 600 },
+        "attachmentName": { "type": "string", "maxLength": 180 },
+        "attachmentType": { "type": "string", "maxLength": 160 },
+        "attachmentSize": { "type": "number" },
+        "attachments": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["doubtId", "authorUid", "authorName", "body", "createdAt"]
+    },
+    "StudyRoomState": {
+      "title": "StudyRoomState",
+      "description": "Shared synchronized Pomodoro timer and live student status.",
+      "type": "object",
+      "properties": {
+        "mode": { "type": "string", "enum": ["focus", "break"] },
+        "focusMinutes": { "type": "integer" },
+        "breakMinutes": { "type": "integer" },
+        "isRunning": { "type": "boolean" },
+        "endsAtMs": { "type": "number" },
+        "remainingSeconds": { "type": "integer" },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "statuses": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["mode", "focusMinutes", "breakMinutes", "isRunning", "endsAtMs", "remainingSeconds", "statuses", "updatedAt"]
+    },
+    "CalendarEvent": {
+      "title": "CalendarEvent",
+      "description": "Personal or shared calendar event, holiday, test deadline, or reminder.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "description": { "type": "string", "maxLength": 500 },
+        "dateKey": { "type": "string", "maxLength": 12, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "time": { "type": "string", "maxLength": 10 },
+        "scope": { "type": "string", "enum": ["shared", "personal"] },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "category": { "type": "string", "enum": ["exam", "holiday", "deadline", "reminder", "event"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "dateKey", "scope", "ownerUid", "category", "createdAt", "updatedAt"]
+    },
+    "WeeklyReport": {
+      "title": "WeeklyReport",
+      "description": "Permanently archived weekly institute report generated every Sunday night.",
+      "type": "object",
+      "properties": {
+        "weekKey": { "type": "string", "maxLength": 20 },
+        "startDate": { "type": "string", "maxLength": 12 },
+        "endDate": { "type": "string", "maxLength": 12 },
+        "summary": { "type": "object" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["weekKey", "startDate", "endDate", "summary", "createdBy", "createdAt"]
+    },
+    "Notice": {
+      "title": "Notice",
+      "description": "Institute notice board entry.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "body": { "type": "string", "maxLength": 1000 },
+        "authorUid": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 80 },
+        "pinned": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "body", "authorUid", "authorName", "pinned", "createdAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "In-app notification inbox entry.",
+      "type": "object",
+      "properties": {
+        "targetUid": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 140 },
+        "body": { "type": "string", "maxLength": 400 },
+        "category": { "type": "string", "maxLength": 40 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["targetUid", "title", "body", "category", "read", "createdAt"]
+    },
+    "JournalEntry": {
+      "title": "JournalEntry",
+      "description": "Private daily reflection journal owned strictly by one student.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "dateKey": { "type": "string", "maxLength": 12 },
+        "mood": { "type": "string", "maxLength": 30 },
+        "highlights": { "type": "string", "maxLength": 1500 },
+        "blockers": { "type": "string", "maxLength": 1000 },
+        "tomorrowPlan": { "type": "string", "maxLength": 1000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "dateKey", "highlights", "updatedAt"]
+    },
+    "PersonalTarget": {
+      "title": "PersonalTarget",
+      "description": "Personal target tracked by a student.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 140 },
+        "currentValue": { "type": "number" },
+        "targetValue": { "type": "number" },
+        "unit": { "type": "string", "maxLength": 30 },
+        "deadline": { "type": "string", "maxLength": 20 },
+        "status": { "type": "string", "enum": ["active", "achieved"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "title", "currentValue", "targetValue", "unit", "status", "createdAt", "updatedAt"]
+    },
+    "RevisionItem": {
+      "title": "RevisionItem",
+      "description": "Spaced revision log entry for a student.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "subject": { "type": "string", "enum": ["Physics", "Chemistry", "Mathematics"] },
+        "chapter": { "type": "string", "maxLength": 120 },
+        "lastRevisedAt": { "type": "string", "maxLength": 30 },
+        "nextRevisionAt": { "type": "string", "maxLength": 30 },
+        "revisionCount": { "type": "integer" },
+        "confidence": { "type": "string", "enum": ["Low", "Medium", "High"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "subject", "chapter", "lastRevisedAt", "nextRevisionAt", "revisionCount", "confidence", "updatedAt"]
+    },
+    "MistakeEntry": {
+      "title": "MistakeEntry",
+      "description": "Wrong-question and mistake notebook record.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "subject": { "type": "string", "enum": ["Physics", "Chemistry", "Mathematics"] },
+        "chapter": { "type": "string", "maxLength": 120 },
+        "questionText": { "type": "string", "maxLength": 2500 },
+        "options": { "type": "array" },
+        "yourAnswer": { "type": "string", "maxLength": 500 },
+        "correctAnswer": { "type": "string", "maxLength": 500 },
+        "explanation": { "type": "string", "maxLength": 1500 },
+        "lesson": { "type": "string", "maxLength": 600 },
+        "sourceTestId": { "type": "string", "maxLength": 128 },
+        "sourceType": { "type": "string", "enum": ["test", "game", "manual", "library"] },
+        "sourceName": { "type": "string", "maxLength": 160 },
+        "questionId": { "type": "string", "maxLength": 160 },
+        "repeatCount": { "type": "integer" },
+        "revised": { "type": "boolean" },
+        "resolved": { "type": "boolean" },
+        "lastAttemptedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "subject", "chapter", "questionText", "lesson", "createdAt"]
+    },
+    "LibraryDocument": {
+      "title": "LibraryDocument",
+      "description": "Persistent Question Library PDF metadata synced per institute.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "uploadedBy": { "type": "string", "maxLength": 128 },
+        "uploadedByName": { "type": "string", "maxLength": 80 },
+        "fileName": { "type": "string", "maxLength": 180 },
+        "title": { "type": "string", "maxLength": 140 },
+        "subject": { "type": "string", "enum": ["Physics", "Chemistry", "Mathematics", "Combined"] },
+        "chapter": { "type": "string", "maxLength": 100 },
+        "topic": { "type": "string", "maxLength": 100 },
+        "fileUrl": { "type": "string", "maxLength": 400 },
+        "size": { "type": "number" },
+        "pageCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uploadedBy", "uploadedByName", "fileName", "title", "subject", "chapter", "fileUrl", "createdAt", "updatedAt"]
+    },
+    "ResetRequest": {
+      "title": "ResetRequest",
+      "description": "Dual-student approval record required to reset all saved institute data.",
+      "type": "object",
+      "properties": {
+        "requestedBy": { "type": "string", "maxLength": 128 },
+        "requestedByName": { "type": "string", "maxLength": 80 },
+        "approvals": { "type": "object" },
+        "clearedBy": { "type": "array" },
+        "status": { "type": "string", "enum": ["pending", "approved", "cancelled", "completed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["requestedBy", "requestedByName", "approvals", "status", "createdAt", "updatedAt"]
+    },
+    "PersonalNote": {
+      "title": "PersonalNote",
+      "description": "Strictly private individual note supporting typed text notes and AI-converted stylus handwriting notes.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "subject": { "type": "string", "enum": ["Physics", "Chemistry", "Mathematics", "General"] },
+        "mode": { "type": "string", "enum": ["text", "stylus"] },
+        "content": { "type": "string", "maxLength": 12000 },
+        "pinned": { "type": "boolean" },
+        "strokeCount": { "type": "integer" },
+        "paperStyle": { "type": "string", "enum": ["blank", "lined", "grid"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "title", "subject", "mode", "content", "pinned", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": { "schema": { "$ref": "#/entities/User" }, "description": "Private user account records" },
+    "/invites/{inviteCode}": { "schema": { "$ref": "#/entities/Invite" }, "description": "Invite code lookup documents" },
+    "/institutes/{instituteId}": { "schema": { "$ref": "#/entities/Institute" }, "description": "Two-student JEE institutes" },
+    "/institutes/{instituteId}/members/{uid}": { "schema": { "$ref": "#/entities/MemberProfile" }, "description": "Institute member profiles (non-PII)" },
+    "/institutes/{instituteId}/tasks/{taskId}": { "schema": { "$ref": "#/entities/Task" }, "description": "Personal and shared tasks" },
+    "/institutes/{instituteId}/villains/{villainId}": { "schema": { "$ref": "#/entities/Villain" }, "description": "Shared villains and permanent archives" },
+    "/institutes/{instituteId}/penaltyLogs/{penaltyId}": { "schema": { "$ref": "#/entities/PenaltyLog" }, "description": "Immutable idempotent penalty logs" },
+    "/institutes/{instituteId}/attendance/{recordId}": { "schema": { "$ref": "#/entities/AttendanceRecord" }, "description": "Daily attendance records" },
+    "/institutes/{instituteId}/syllabus/{chapterDocId}": { "schema": { "$ref": "#/entities/SyllabusChapter" }, "description": "6-checkbox JEE syllabus progress" },
+    "/institutes/{instituteId}/backlogs/{backlogId}": { "schema": { "$ref": "#/entities/Backlog" }, "description": "Student backlog tracker records" },
+    "/institutes/{instituteId}/tests/{testId}": { "schema": { "$ref": "#/entities/TestPaper" }, "description": "Test Centre papers" },
+    "/institutes/{instituteId}/testAttempts/{attemptId}": { "schema": { "$ref": "#/entities/TestAttempt" }, "description": "Isolated test attempts" },
+    "/institutes/{instituteId}/doubts/{doubtId}": { "schema": { "$ref": "#/entities/Doubt" }, "description": "Doubt Room threads" },
+    "/institutes/{instituteId}/doubts/{doubtId}/replies/{replyId}": { "schema": { "$ref": "#/entities/DoubtReply" }, "description": "Doubt Room thread replies" },
+    "/institutes/{instituteId}/studyRoom/{roomId}": { "schema": { "$ref": "#/entities/StudyRoomState" }, "description": "Synchronized shared Pomodoro state" },
+    "/institutes/{instituteId}/events/{eventId}": { "schema": { "$ref": "#/entities/CalendarEvent" }, "description": "Personal & shared calendar events" },
+    "/institutes/{instituteId}/reports/{reportId}": { "schema": { "$ref": "#/entities/WeeklyReport" }, "description": "Archived weekly institute reports" },
+    "/institutes/{instituteId}/notices/{noticeId}": { "schema": { "$ref": "#/entities/Notice" }, "description": "Institute notice board" },
+    "/institutes/{instituteId}/notifications/{notifId}": { "schema": { "$ref": "#/entities/NotificationItem" }, "description": "Notification inbox" },
+    "/institutes/{instituteId}/journals/{journalId}": { "schema": { "$ref": "#/entities/JournalEntry" }, "description": "Owner-only daily journals" },
+    "/institutes/{instituteId}/targets/{targetId}": { "schema": { "$ref": "#/entities/PersonalTarget" }, "description": "Personal academic targets" },
+    "/institutes/{instituteId}/revisions/{revisionId}": { "schema": { "$ref": "#/entities/RevisionItem" }, "description": "Spaced revision log" },
+    "/institutes/{instituteId}/mistakes/{mistakeId}": { "schema": { "$ref": "#/entities/MistakeEntry" }, "description": "Wrong-question mistake notebook" },
+    "/institutes/{instituteId}/libraryDocs/{docId}": { "schema": { "$ref": "#/entities/LibraryDocument" }, "description": "Persistent Question Library PDF pointers" },
+    "/institutes/{instituteId}/notes/{noteId}": { "schema": { "$ref": "#/entities/PersonalNote" }, "description": "Strictly owner-only personal text & AI-converted stylus notes" },
+    "/institutes/{instituteId}/resetRequests/{reqId}": { "schema": { "$ref": "#/entities/ResetRequest" }, "description": "Dual-approval data reset requests" }
+  }
+}

@@ -1,0 +1,1122 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: "Outfit", "Plus Jakarta Sans", system-ui, sans-serif;
+    --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+    /* Refined Light Palette — Architectural Off-White & Midnight Indigo */
+    --bg-canvas: #f5f7fb;
+    --bg-surface: #ffffff;
+    --bg-subtle: #edf1f7;
+    --border-hairline: rgba(15, 23, 42, 0.08);
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --accent-primary: #4338ca;
+  }
+
+  .dark {
+    /* Refined Dark Palette — Deep Midnight Navy & Layered Charcoal */
+    --bg-canvas: #090d16;
+    --bg-surface: #111827;
+    --bg-subtle: #182235;
+    --border-hairline: rgba(148, 163, 184, 0.14);
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --accent-primary: #6366f1;
+  }
+
+  html {
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    background-image:
+      radial-gradient(ellipse 75% 45% at 50% -15%, rgba(79, 70, 229, 0.08), transparent 70%),
+      radial-gradient(ellipse 50% 40% at 95% 95%, rgba(15, 118, 110, 0.06), transparent 65%);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    letter-spacing: -0.005em;
+    line-height: 1.55;
+  }
+
+  .dark body {
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(99, 102, 241, 0.14), transparent 70%),
+      radial-gradient(ellipse 55% 42% at 95% 90%, rgba(20, 184, 166, 0.08), transparent 68%);
+    letter-spacing: 0.006em;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  button, a, select, input, textarea {
+    outline-color: var(--accent-primary);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.28);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.45);
+}
+
+/* Reusable Premium Surface Tokens */
+@layer components {
+  .kon-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+    border-radius: 1rem;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -16px rgba(15, 23, 42, 0.08);
+    transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .dark .kon-card {
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 30px -18px rgba(0, 0, 0, 0.55);
+  }
+
+  .kon-card-hover:hover {
+    transform: translateY(-1px);
+    border-color: rgba(99, 102, 241, 0.28);
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06), 0 14px 32px -18px rgba(67, 56, 202, 0.16);
+  }
+
+  .dark .kon-card-hover:hover {
+    border-color: rgba(129, 140, 248, 0.32);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4), 0 16px 36px -20px rgba(99, 102, 241, 0.22);
+  }
+
+  .kon-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.65rem;
+    padding: 0.5rem 1rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #ffffff;
+    background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%);
+    box-shadow: 0 1px 2px rgba(67, 56, 202, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1),
+      filter 150ms ease;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .kon-btn-primary:hover:not(:disabled) {
+    filter: brightness(1.06);
+    transform: translateY(-0.5px);
+    box-shadow: 0 4px 12px -2px rgba(67, 56, 202, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  }
+
+  .kon-btn-primary:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  .kon-btn-primary:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .kon-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    border-radius: 0.65rem;
+    padding: 0.5rem 0.9rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    transition: background-color 150ms ease, border-color 150ms ease, transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .kon-btn-secondary:hover:not(:disabled) {
+    background-color: var(--bg-subtle);
+    border-color: rgba(100, 116, 139, 0.28);
+  }
+
+  .kon-btn-secondary:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  .kon-input {
+    width: 100%;
+    border-radius: 0.65rem;
+    border: 1px solid var(--border-hairline);
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    padding: 0.55rem 0.85rem;
+    font-size: 1rem;
+    scroll-margin-block: 5rem;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+
+  @media (min-width: 640px) {
+    .kon-input {
+      font-size: 0.875rem;
+    }
+  }
+
+  .kon-input:focus {
+    outline: none;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.16);
+  }
+
+  .kon-seg {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    padding: 0.25rem;
+    border-radius: 0.7rem;
+    background-color: var(--bg-subtle);
+    border: 1px solid var(--border-hairline);
+  }
+}
+
+/* Restraint Motion System (Compositor-only transforms & opacity) */
+@keyframes konPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes konPopoverIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes konModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes konDrawerIn {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes konCheckPop {
+  0% { transform: scale(0.85); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+@keyframes konFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-page-enter {
+  animation: konPageEnter 240ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.animate-popover-in {
+  animation: konPopoverIn 180ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  transform-origin: top right;
+}
+
+.animate-modal-in {
+  animation: konModalIn 200ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.animate-drawer-in {
+  animation: konDrawerIn 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fade-in {
+  animation: konFadeIn 180ms ease both;
+}
+
+.animate-check-pop {
+  animation: konCheckPop 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Smooth animated strike-through on completed tasks */
+.task-strike {
+  position: relative;
+  display: inline;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 54%;
+  background-size: 0% 1.5px;
+  transition: background-size 280ms cubic-bezier(0.16, 1, 0.3, 1), color 220ms ease;
+}
+
+.task-strike-done {
+  background-size: 100% 1.5px;
+}
+
+/* Smooth progress bar fill */
+.progress-fill {
+  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1), width 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* AIMs Carousel compositor-only GPU animations (zero layout thrash) */
+@keyframes konAimSlideNext {
+  from {
+    opacity: 0;
+    transform: translate3d(28px, 0, 0) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes konAimSlidePrev {
+  from {
+    opacity: 0;
+    transform: translate3d(-28px, 0, 0) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes konAimProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes konAimOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes konAimOrbDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(-18px, 10px, 0) scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes konAimShimmerSweep {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+  }
+  100% {
+    transform: translate3d(200%, 0, 0);
+  }
+}
+
+.animate-aim-enter {
+  animation: konAimSlideNext 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity;
+}
+
+.animate-aim-enter-prev {
+  animation: konAimSlidePrev 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity;
+}
+
+.animate-aim-progress {
+  transform-origin: left center;
+  animation-name: konAimProgress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+  will-change: transform;
+}
+
+.animate-aim-orbit {
+  transform-origin: center center;
+  animation: konAimOrbit 48s linear infinite;
+  will-change: transform;
+}
+
+.animate-aim-orb {
+  animation: konAimOrbDrift 9s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-aim-shimmer {
+  animation: konAimShimmerSweep 5.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* AIM Slider Cool Sports Car Track (100% GPU compositor-only) */
+@keyframes konAimCarDrive {
+  0% {
+    transform: translate3d(-128px, 0, 0);
+  }
+  8% {
+    transform: translate3d(2%, 0, 0);
+  }
+  92% {
+    transform: translate3d(88%, 0, 0);
+  }
+  100% {
+    transform: translate3d(104%, 0, 0);
+  }
+}
+
+@keyframes konAimCarCruise {
+  0% {
+    transform: translate3d(-132px, 0, 0);
+  }
+  100% {
+    transform: translate3d(104%, 0, 0);
+  }
+}
+
+@keyframes konCarWheelSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes konCarSuspension {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  30% {
+    transform: translate3d(0, -1px, 0) rotate(-0.35deg);
+  }
+  70% {
+    transform: translate3d(0, 0.5px, 0) rotate(0.25deg);
+  }
+}
+
+@keyframes konRoadDashScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-64px, 0, 0);
+  }
+}
+
+@keyframes konCarSpeedStreak {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scaleX(0.82);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scaleX(1.08);
+  }
+}
+
+.kon-aim-car-drive {
+  animation-name: konAimCarDrive;
+  animation-timing-function: cubic-bezier(0.28, 0.08, 0.24, 1);
+  animation-fill-mode: forwards;
+  will-change: transform;
+}
+
+.kon-aim-car-cruise {
+  animation: konAimCarCruise 7.5s linear infinite;
+  will-change: transform;
+}
+
+.kon-car-wheel {
+  transform-box: fill-box;
+  transform-origin: center center;
+  animation: konCarWheelSpin 420ms linear infinite;
+  will-change: transform;
+}
+
+.kon-car-chassis {
+  animation: konCarSuspension 520ms ease-in-out infinite;
+  will-change: transform;
+}
+
+.kon-road-scroll {
+  animation: konRoadDashScroll 520ms linear infinite;
+  will-change: transform;
+}
+
+.kon-car-streak {
+  transform-origin: right center;
+  animation: konCarSpeedStreak 650ms ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Premium Top Bar & Moving Brand Name ("PROJECT AIR 1:2") */
+@keyframes konBrandFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes konBrandIconFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -1.8px, 0);
+  }
+}
+
+@keyframes konHeaderLineSweep {
+  0% {
+    transform: translate3d(-60%, 0, 0);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.9;
+  }
+  82% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(160%, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes konNotifBellSwing {
+  0%, 60%, 100% {
+    transform: rotate(0deg);
+  }
+  65% {
+    transform: rotate(13deg);
+  }
+  71% {
+    transform: rotate(-11deg);
+  }
+  77% {
+    transform: rotate(8deg);
+  }
+  83% {
+    transform: rotate(-5deg);
+  }
+  89% {
+    transform: rotate(2deg);
+  }
+}
+
+@keyframes konNotifSheen {
+  0% {
+    transform: translate3d(-130%, 0, 0) skewX(-20deg);
+  }
+  38%, 100% {
+    transform: translate3d(240%, 0, 0) skewX(-20deg);
+  }
+}
+
+@keyframes konBadgePulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.92;
+  }
+}
+
+.kon-brand-glow {
+  background: linear-gradient(
+    90deg,
+    #1e1b4b 0%,
+    #4338ca 22%,
+    #7c3aed 44%,
+    #0284c7 62%,
+    #0f766e 80%,
+    #1e1b4b 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: konBrandFlow 6s ease-in-out infinite;
+  filter: drop-shadow(0 0 8px rgba(99, 102, 241, 0.22));
+  will-change: background-position;
+}
+
+.dark .kon-brand-glow {
+  background: linear-gradient(
+    90deg,
+    #f8fafc 0%,
+    #a5b4fc 24%,
+    #c4b5fd 46%,
+    #7dd3fc 66%,
+    #5eead4 84%,
+    #f8fafc 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: konBrandFlow 6s ease-in-out infinite;
+  filter: drop-shadow(0 0 10px rgba(129, 140, 248, 0.34));
+  will-change: background-position;
+}
+
+.kon-brand-icon-float {
+  animation: konBrandIconFloat 3.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.kon-header-sheen {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(99, 102, 241, 0.55) 35%,
+    rgba(14, 165, 233, 0.65) 55%,
+    rgba(20, 184, 166, 0.45) 75%,
+    transparent 100%
+  );
+  animation: konHeaderLineSweep 6.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.kon-notif-btn {
+  position: relative;
+  overflow: visible;
+}
+
+.kon-notif-sheen-clip {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.kon-notif-sheen-clip::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.5) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+  animation: konNotifSheen 4.8s ease-in-out infinite;
+}
+
+.dark .kon-notif-sheen-clip::after {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(165, 180, 252, 0.28) 50%,
+    transparent 100%
+  );
+}
+
+.kon-notif-bell-live {
+  transform-origin: 50% 2px;
+  animation: konNotifBellSwing 4.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.kon-notif-btn:hover .kon-notif-bell-hover {
+  transform-origin: 50% 2px;
+  animation: konNotifBellSwing 2.2s ease-in-out;
+}
+
+@keyframes konNotifBellRingClick {
+  0% { transform: rotate(0deg) scale(1); }
+  12% { transform: rotate(22deg) scale(1.1); }
+  25% { transform: rotate(-19deg) scale(1.1); }
+  38% { transform: rotate(15deg) scale(1.07); }
+  52% { transform: rotate(-11deg) scale(1.04); }
+  66% { transform: rotate(7deg) scale(1.02); }
+  80% { transform: rotate(-3deg) scale(1.01); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+
+@keyframes konNotifRingRipple {
+  0% {
+    transform: scale(0.82);
+    opacity: 0.72;
+  }
+  100% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+}
+
+.kon-notif-bell-ring-click {
+  transform-origin: 50% 2px;
+  animation: konNotifBellRingClick 760ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform;
+}
+
+.kon-notif-ring-ripple {
+  position: absolute;
+  inset: -2px;
+  border-radius: 9999px;
+  border: 2px solid rgba(99, 102, 241, 0.65);
+  pointer-events: none;
+  animation: konNotifRingRipple 680ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.dark .kon-notif-ring-ripple {
+  border-color: rgba(165, 180, 252, 0.65);
+}
+
+.kon-notif-badge-live {
+  animation: konBadgePulse 2.4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Liquid Glass Real Calendar Surfaces (GPU-composited) */
+@keyframes konGlassDriftA {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(18px, -12px, 0) scale(1.06); }
+}
+
+@keyframes konGlassDriftB {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-16px, 14px, 0) scale(1.08); }
+}
+
+@keyframes konGlassMonthIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 7px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.kon-liquid-glass-shell {
+  position: relative;
+  border-radius: 1.75rem;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(238, 245, 255, 0.56) 52%,
+    rgba(255, 255, 255, 0.66) 100%
+  );
+  backdrop-filter: blur(28px) saturate(175%);
+  -webkit-backdrop-filter: blur(28px) saturate(175%);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow:
+    0 24px 60px -18px rgba(15, 23, 42, 0.25),
+    0 8px 24px -10px rgba(79, 70, 229, 0.16),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1px 0 rgba(148, 163, 184, 0.28);
+}
+
+.dark .kon-liquid-glass-shell {
+  background: linear-gradient(
+    145deg,
+    rgba(19, 28, 49, 0.74) 0%,
+    rgba(12, 19, 36, 0.62) 55%,
+    rgba(22, 33, 58, 0.72) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    0 28px 68px -18px rgba(0, 0, 0, 0.72),
+    0 10px 28px -12px rgba(99, 102, 241, 0.25),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.6);
+}
+
+.kon-liquid-orb-a {
+  animation: konGlassDriftA 11s ease-in-out infinite;
+  will-change: transform;
+}
+
+.kon-liquid-orb-b {
+  animation: konGlassDriftB 13s ease-in-out infinite;
+  will-change: transform;
+}
+
+.kon-glass-panel {
+  border-radius: 1.25rem;
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.dark .kon-glass-panel {
+  background: rgba(15, 23, 42, 0.46);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.kon-glass-cell {
+  border-radius: 0.9rem;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.68) 0%, rgba(241, 245, 249, 0.42) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow:
+    0 2px 6px -2px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, border-color 180ms ease;
+  will-change: transform;
+}
+
+.kon-glass-cell:hover {
+  transform: translate3d(0, -1.5px, 0) scale(1.03);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.9) 0%, rgba(238, 242, 255, 0.72) 100%);
+}
+
+.kon-glass-cell:active {
+  transform: scale(0.96);
+}
+
+.dark .kon-glass-cell {
+  background: linear-gradient(160deg, rgba(30, 41, 59, 0.56) 0%, rgba(15, 23, 42, 0.42) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow:
+    0 3px 10px -4px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.dark .kon-glass-cell:hover {
+  background: linear-gradient(160deg, rgba(51, 65, 85, 0.68) 0%, rgba(30, 41, 59, 0.58) 100%);
+  border-color: rgba(165, 180, 252, 0.35);
+}
+
+.animate-glass-month {
+  animation: konGlassMonthIn 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Anime Claymorphism Student Profile Showcase (Compositor-only GPU motion) */
+@keyframes konAnimeOrbitCW {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes konAnimeOrbitCCW {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes konAnimeAuraPulse {
+  0%, 100% {
+    transform: scale(0.97);
+    opacity: 0.68;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.96;
+  }
+}
+
+@keyframes konClayTileEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.kon-clay-canvas {
+  border-radius: 2rem;
+  background: linear-gradient(145deg, #f4f7ff 0%, #e7eefb 55%, #eef4ff 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 28px 64px -18px rgba(30, 41, 59, 0.26),
+    inset 8px 8px 18px rgba(255, 255, 255, 0.94),
+    inset -8px -8px 20px rgba(148, 163, 184, 0.24);
+}
+
+.dark .kon-clay-canvas {
+  background: linear-gradient(145deg, #162038 0%, #0f1629 55%, #18233e 100%);
+  border: 1.5px solid rgba(148, 163, 184, 0.16);
+  box-shadow:
+    0 32px 72px -18px rgba(0, 0, 0, 0.78),
+    inset 5px 5px 14px rgba(255, 255, 255, 0.06),
+    inset -8px -8px 20px rgba(2, 6, 23, 0.72);
+}
+
+.kon-clay-tile {
+  border-radius: 1.35rem;
+  background: linear-gradient(145deg, #ffffff 0%, #eef2fb 100%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    8px 10px 20px -10px rgba(71, 85, 105, 0.22),
+    -4px -4px 12px rgba(255, 255, 255, 0.85),
+    inset 3px 3px 7px rgba(255, 255, 255, 0.92),
+    inset -3px -3px 8px rgba(148, 163, 184, 0.2);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.kon-clay-tile:hover {
+  transform: translate3d(0, -2px, 0) scale(1.01);
+}
+
+.dark .kon-clay-tile {
+  background: linear-gradient(145deg, #1d2945 0%, #131b30 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    8px 12px 24px -10px rgba(0, 0, 0, 0.65),
+    -3px -3px 10px rgba(148, 163, 184, 0.05),
+    inset 2px 2px 6px rgba(255, 255, 255, 0.07),
+    inset -4px -4px 10px rgba(2, 6, 23, 0.65);
+}
+
+.kon-clay-medallion {
+  border-radius: 9999px;
+  background: linear-gradient(145deg, #ffffff 0%, #e5ecfa 100%);
+  box-shadow:
+    10px 14px 28px -8px rgba(67, 56, 202, 0.28),
+    -6px -6px 16px rgba(255, 255, 255, 0.92),
+    inset 4px 4px 10px rgba(255, 255, 255, 0.95),
+    inset -4px -4px 10px rgba(148, 163, 184, 0.26);
+}
+
+.dark .kon-clay-medallion {
+  background: linear-gradient(145deg, #223052 0%, #131b30 100%);
+  box-shadow:
+    10px 16px 32px -8px rgba(0, 0, 0, 0.72),
+    -4px -4px 14px rgba(129, 140, 248, 0.14),
+    inset 3px 3px 8px rgba(255, 255, 255, 0.1),
+    inset -5px -5px 12px rgba(2, 6, 23, 0.7);
+}
+
+.kon-anime-orbit-cw {
+  animation: konAnimeOrbitCW 11s linear infinite;
+  will-change: transform;
+}
+
+.kon-anime-orbit-ccw {
+  animation: konAnimeOrbitCCW 17s linear infinite;
+  will-change: transform;
+}
+
+.kon-anime-aura {
+  animation: konAnimeAuraPulse 3.6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-clay-tile {
+  animation: konClayTileEnter 300ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+/* Slow Kinetic Intro Page for Backlogs ("Jaldi Backlogs Khatam karo 🔥") */
+@keyframes konBacklogWordRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.94);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes konBacklogFlameFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(-3deg);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0) scale(1.09) rotate(4deg);
+  }
+}
+
+@keyframes konBacklogSubtleProgress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.kon-backlog-word {
+  display: inline-block;
+  animation: konBacklogWordRise 640ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  will-change: transform, opacity, filter;
+}
+
+.kon-backlog-flame {
+  display: inline-block;
+  animation:
+    konBacklogWordRise 680ms cubic-bezier(0.22, 1, 0.36, 1) 2050ms backwards,
+    konBacklogFlameFloat 2s ease-in-out 2700ms infinite;
+  will-change: transform, opacity;
+}
+
+.kon-backlog-progress {
+  transform-origin: left center;
+  animation: konBacklogSubtleProgress 3900ms linear forwards;
+  will-change: transform;
+}
+
+.kon-side-glow-left {
+  background: radial-gradient(ellipse at 0% 35%, rgba(99, 102, 241, 0.085), transparent 65%);
+}
+
+.dark .kon-side-glow-left {
+  background: radial-gradient(ellipse at 0% 35%, rgba(99, 102, 241, 0.13), transparent 68%);
+}
+
+.kon-side-glow-right {
+  background: radial-gradient(ellipse at 100% 60%, rgba(124, 58, 237, 0.075), transparent 65%);
+}
+
+.dark .kon-side-glow-right {
+  background: radial-gradient(ellipse at 100% 60%, rgba(56, 189, 248, 0.10), transparent 68%);
+}
+
+.kon-card {
+  position: relative;
+}
+
+.kon-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1.35px;
+  border-radius: inherit;
+  background: linear-gradient(
+    120deg,
+    rgba(99, 102, 241, 0.24) 0%,
+    rgba(14, 165, 233, 0.34) 26%,
+    rgba(139, 92, 246, 0.42) 50%,
+    rgba(20, 184, 166, 0.34) 74%,
+    rgba(99, 102, 241, 0.24) 100%
+  );
+  background-size: 260% 260%;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.72;
+  animation: konCardEdgeFlow 7.5s ease-in-out infinite;
+  transition: opacity 220ms ease;
+}
+
+.dark .kon-card::before {
+  background: linear-gradient(
+    120deg,
+    rgba(129, 140, 248, 0.26) 0%,
+    rgba(56, 189, 248, 0.38) 28%,
+    rgba(167, 139, 250, 0.48) 52%,
+    rgba(45, 212, 191, 0.36) 76%,
+    rgba(129, 140, 248, 0.26) 100%
+  );
+  background-size: 260% 260%;
+  opacity: 0.85;
+}
+
+.kon-card:hover::before {
+  opacity: 1;
+}
+
+.kon-card-hover {
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes konCardEdgeFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes konSubtleCardGlow {
+  0%, 100% {
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 0 0 1px rgba(99, 102, 241, 0.08), 0 10px 26px -18px rgba(79, 70, 229, 0.16);
+  }
+  50% {
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 0 0 1px rgba(124, 58, 237, 0.16), 0 12px 30px -16px rgba(99, 102, 241, 0.24);
+  }
+}
+
+.kon-glow-panel {
+  animation: konSubtleCardGlow 5.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
